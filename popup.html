@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volume Control</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Browser Volume</h1>
+
+    <div class="volume-control">
+      <label for="volumeSlider">Volume Level:</label>
+      <div class="slider-container">
+        <input type="range" id="volumeSlider" min="0" max="100" value="100">
+        <span id="volumeValue">100%</span>
+      </div>
+    </div>
+
+    <div class="presets">
+      <button class="preset-btn" data-volume="0">Mute</button>
+      <button class="preset-btn" data-volume="50">50%</button>
+      <button class="preset-btn" data-volume="75">75%</button>
+      <button class="preset-btn" data-volume="100">100%</button>
+    </div>
+
+    <div class="toggle-section">
+      <label>
+        <input type="checkbox" id="applyToAll">
+        Apply to all tabs
+      </label>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
