@@ -5,6 +5,8 @@ const applyToAllCheckbox = document.getElementById('applyToAll');
 const presetButtons = document.querySelectorAll('.preset-btn');
 const speedButtons = document.querySelectorAll('.speed-btn');
 const statusDiv = document.getElementById('status');
+const scopeDescription = document.getElementById('scopeDescription');
+const toggleSection = document.querySelector('.toggle-section');
 
 // Playback control buttons
 const playPauseBtn = document.getElementById('playPause');
@@ -19,6 +21,17 @@ const fullscreenBtn = document.getElementById('fullscreen');
 const pipBtn = document.getElementById('pip');
 const restartBtn = document.getElementById('restart');
 
+// Function to update scope UI
+function updateScopeUI(applyToAll) {
+  if (applyToAll) {
+    scopeDescription.textContent = 'Currently: All tabs';
+    toggleSection.classList.add('active');
+  } else {
+    scopeDescription.textContent = 'Currently: Active tab only';
+    toggleSection.classList.remove('active');
+  }
+}
+
 // Load saved settings
 browser.storage.local.get(['volume', 'applyToAll', 'playbackSpeed']).then(result => {
   const savedVolume = result.volume !== undefined ? result.volume : 100;
@@ -28,6 +41,7 @@ browser.storage.local.get(['volume', 'applyToAll', 'playbackSpeed']).then(result
   volumeSlider.value = savedVolume;
   volumeValue.textContent = savedVolume + '%';
   applyToAllCheckbox.checked = savedApplyToAll;
+  updateScopeUI(savedApplyToAll);
 
   // Set active speed button
   speedButtons.forEach(btn => {
@@ -79,6 +93,14 @@ speedButtons.forEach(button => {
 applyToAllCheckbox.addEventListener('change', (e) => {
   const applyToAll = e.target.checked;
   browser.storage.local.set({ applyToAll });
+  updateScopeUI(applyToAll);
+
+  // Show helpful message
+  if (applyToAll) {
+    showStatus('Controls now affect all tabs');
+  } else {
+    showStatus('Controls now affect active tab only');
+  }
 
   // Reapply current volume and speed with new setting
   const volume = parseInt(volumeSlider.value);
