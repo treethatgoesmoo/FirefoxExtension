@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
-  "name": "Browser Volume Control",
-  "version": "1.0.0",
-  "description": "Control the volume of all audio and video on web pages",
+  "name": "Universal Media Control",
+  "version": "2.0.0",
+  "description": "Complete media control for web pages: play, pause, volume, speed, fullscreen, and more",
 
   "permissions": [
     "activeTab",
@@ -14,7 +14,7 @@
   "browser_action": {
     "default_popup": "popup.html",
     "default_icon": "icons/icon.svg",
-    "default_title": "Volume Control"
+    "default_title": "Media Control"
   },
 
   "background": {
