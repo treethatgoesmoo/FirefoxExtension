@@ -23,6 +23,7 @@ A powerful Firefox extension that gives you complete control over all audio and 
 ### Advanced Features
 - **Fullscreen**: Toggle fullscreen mode for video players
 - **Picture-in-Picture**: Enable PiP mode to watch videos while browsing
+- **Keyboard Shortcuts**: Full keyboard control for all features
 - **Apply to All Tabs**: Control media across all browser tabs simultaneously
 - **Persistent Settings**: All settings are saved and restored across sessions
 - **Real-time Updates**: Play/pause icon updates automatically
@@ -63,12 +64,29 @@ Enable the "Apply to all tabs" checkbox to:
 - Synchronize playback speed everywhere
 - Manage all your media from one place
 
-### Keyboard Workflow
+### Keyboard Shortcuts
 
-While the extension popup is open:
-- Click preset buttons for quick volume changes
-- Use speed buttons to quickly adjust playback rate
-- Control everything without touching individual players
+All controls are accessible via keyboard shortcuts (works even when popup is closed):
+
+#### Playback Controls
+- **Ctrl+Shift+P**: Play/Pause
+- **Ctrl+Shift+S**: Stop
+- **Ctrl+Shift+Left**: Skip backward 10 seconds
+- **Ctrl+Shift+Right**: Skip forward 10 seconds
+
+#### Volume Controls
+- **Ctrl+Shift+Up**: Volume up 10%
+- **Ctrl+Shift+Down**: Volume down 10%
+- **Ctrl+Shift+M**: Mute/Unmute
+
+#### Speed Controls
+- **Ctrl+Shift+Comma**: Decrease playback speed
+- **Ctrl+Shift+Period**: Increase playback speed
+
+#### Advanced
+- **Ctrl+Shift+F**: Toggle fullscreen
+
+**Note**: You can customize these shortcuts in Firefox by going to `about:addons`, clicking the gear icon, and selecting "Manage Extension Shortcuts"
 
 ## How It Works
 
@@ -189,7 +207,21 @@ No build process is required. The extension can be loaded directly from source f
 - The icon updates when the popup is open
 - Functionality still works regardless of icon state
 
+### Keyboard shortcuts don't work
+- Ensure the extension is properly installed
+- Check for conflicting shortcuts in Firefox (`about:addons` > Manage Extension Shortcuts)
+- Some websites may override keyboard shortcuts
+- Try customizing the shortcuts to avoid conflicts
+
 ## Version History
+
+### Version 2.1.0
+- Added comprehensive keyboard shortcuts for all controls
+- Volume up/down, mute, speed control via keyboard
+- Play/pause, skip, fullscreen accessible via hotkeys
+- Keyboard hints displayed in popup UI
+- Shortcuts customizable in Firefox settings
+- Smart mute/unmute with volume memory
 
 ### Version 2.0.0
 - Added complete playback controls (play, pause, stop, skip)
